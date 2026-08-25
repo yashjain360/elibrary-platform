@@ -16,13 +16,11 @@ import {
   RefreshCw,
   Trash2,
   Edit,
-  BarChart3,
   Newspaper,
   Award,
   Layers,
   ArrowRight,
   BookMarked,
-  Printer,
 } from 'lucide-react';
 import { User, Book, BookLoan, BookRequisition, AuthorOfMonth, SchoolBulletin, LibraryStats } from '@/types';
 import UtilityBar from '@/components/layout/UtilityBar';
@@ -31,11 +29,12 @@ import Footer from '@/components/layout/Footer';
 import TalkToLibrarianModal from '@/components/chat/TalkToLibrarianModal';
 import ProfileModal from '@/components/layout/ProfileModal';
 import LibriAIChatWidget from '@/components/ai/LibriAIChatWidget';
+import MotionReveal from '@/components/ui/MotionReveal';
 
 export default function AdminCommandCenterPage() {
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [stats, setStats] = useState<LibraryStats | null>(null);
-  const [activeTab, setActiveTab] = useState<'circulation' | 'catalog' | 'users' | 'requisitions' | 'editorial' | 'analytics'>('circulation');
+  const [activeTab, setActiveTab] = useState<'circulation' | 'catalog' | 'users' | 'requisitions' | 'editorial'>('circulation');
 
   // Data
   const [books, setBooks] = useState<Book[]>([]);
@@ -110,7 +109,6 @@ export default function AdminCommandCenterPage() {
     loadAllData();
   }, []);
 
-  // Handle Book Issue
   const handleIssueBook = async (e: React.FormEvent) => {
     e.preventDefault();
     setIssueStatusMsg(null);
@@ -143,7 +141,6 @@ export default function AdminCommandCenterPage() {
     }
   };
 
-  // Handle Book Return
   const handleReturnBook = async (loanId: string) => {
     if (!confirm('Confirm return for this book?')) return;
     try {
@@ -162,7 +159,6 @@ export default function AdminCommandCenterPage() {
     }
   };
 
-  // Handle Add Book
   const handleAddBook = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
@@ -198,7 +194,6 @@ export default function AdminCommandCenterPage() {
     }
   };
 
-  // Handle Requisition Status Update
   const handleUpdateReqStatus = async (id: string, status: 'Approved' | 'Procured' | 'Rejected') => {
     try {
       const res = await fetch('/api/requisitions', {
@@ -215,7 +210,6 @@ export default function AdminCommandCenterPage() {
     }
   };
 
-  // Handle Bulk Excel Upload
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -250,7 +244,7 @@ export default function AdminCommandCenterPage() {
     : requisitions;
 
   return (
-    <div className="min-h-screen bg-[#F6F1E4] dark:bg-[#0D1526] text-stone-900 dark:text-white flex flex-col font-sans">
+    <div className="min-h-screen bg-[#FAF8F5] dark:bg-[#0C0B0A] text-stone-900 dark:text-[#F8F6F2] flex flex-col font-sans transition-colors duration-300">
       <UtilityBar
         user={currentUser}
         onOpenProfile={() => setIsProfileOpen(true)}
@@ -266,119 +260,121 @@ export default function AdminCommandCenterPage() {
         onOpenRequisitionModal={() => {}}
       />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 py-8 space-y-8">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
         {/* Admin Header Banner */}
-        <div className="rounded-3xl bg-gradient-to-r from-purple-950 via-purple-900 to-indigo-950 text-white p-6 sm:p-8 shadow-2xl border-2 border-amber-500/40 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden">
-          <div className="space-y-2 z-10">
-            <div className="inline-flex items-center gap-1.5 bg-amber-400 text-stone-950 text-xs font-black uppercase tracking-wider px-3.5 py-1 rounded-full">
-              <ShieldCheck className="w-4 h-4" /> Head Librarian Master Command Center
+        <MotionReveal direction="up" delay={0.1}>
+          <div className="rounded-3xl bg-gradient-to-r from-[#1E1B4B] via-[#2E1065] to-[#151412] text-white p-6 sm:p-8 shadow-2xl border-2 border-[#C9A227]/40 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden">
+            <div className="space-y-2 z-10">
+              <div className="inline-flex items-center gap-1.5 bg-[#C9A227] text-stone-950 text-xs font-black uppercase tracking-wider px-3.5 py-1 rounded-full shadow">
+                <ShieldCheck className="w-4 h-4" /> Head Librarian Command Center
+              </div>
+              <h1 className="text-2xl sm:text-3xl font-extrabold font-serif">
+                Mr. Tryambk Upadhyay (Super Admin)
+              </h1>
+              <p className="text-xs sm:text-sm text-stone-300">
+                Sunbeam School Sarnath E-Library & Circulation OS • Full Administrative Privileges
+              </p>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold font-serif">
-              Mr. Tryambk Upadhyay (Super Admin)
-            </h1>
-            <p className="text-xs sm:text-sm text-purple-200">
-              Sunbeam School Sarnath E-Library & Circulation OS • Full System Privileges
-            </p>
-          </div>
 
-          <div className="flex items-center gap-2.5 z-10 flex-wrap">
-            <a
-              href="/api/requisitions/export"
-              className="flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-amber-400 hover:bg-amber-300 text-stone-950 font-black text-xs uppercase tracking-wider shadow cursor-pointer transition-all"
-            >
-              <Download className="w-4 h-4" /> Export Requisitions (Excel)
-            </a>
+            <div className="flex items-center gap-2.5 z-10 flex-wrap">
+              <a
+                href="/api/requisitions/export"
+                className="flex items-center gap-1.5 px-6 py-3 rounded-full bg-gradient-to-r from-[#C9A227] to-[#DDB83C] hover:from-[#DDB83C] hover:to-[#F0CF5C] text-stone-950 font-black text-xs uppercase tracking-wider shadow-lg cursor-pointer transition-all hover:scale-102 gold-glow"
+              >
+                <Download className="w-4 h-4" /> Export Requisitions (Excel)
+              </a>
+            </div>
           </div>
-        </div>
+        </MotionReveal>
 
-        {/* Real-time KPI Stats Counters */}
+        {/* Real-time KPI Stats */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
-          <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-purple-900/15 shadow-sm text-center">
-            <span className="block text-2xl font-black text-purple-900 dark:text-amber-400 font-mono">
+          <div className="p-4 rounded-2xl bg-white dark:bg-[#151412] border border-[#C9A227]/30 shadow-sm text-center">
+            <span className="block text-2xl font-black text-stone-900 dark:text-[#C9A227] font-mono">
               {stats?.totalBooks || books.length}
             </span>
-            <span className="text-[10px] uppercase font-bold text-stone-500">Catalog Titles</span>
+            <span className="text-[10px] uppercase font-extrabold text-stone-500">Catalog Titles</span>
           </div>
-          <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-purple-900/15 shadow-sm text-center">
-            <span className="block text-2xl font-black text-purple-900 dark:text-amber-400 font-mono">
+          <div className="p-4 rounded-2xl bg-white dark:bg-[#151412] border border-[#C9A227]/30 shadow-sm text-center">
+            <span className="block text-2xl font-black text-stone-900 dark:text-[#C9A227] font-mono">
               {loans.filter((l) => l.status === 'ACTIVE').length}
             </span>
-            <span className="text-[10px] uppercase font-bold text-stone-500">Active Loans</span>
+            <span className="text-[10px] uppercase font-extrabold text-stone-500">Active Loans</span>
           </div>
-          <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-purple-900/15 shadow-sm text-center">
-            <span className="block text-2xl font-black text-red-600 font-mono">
+          <div className="p-4 rounded-2xl bg-white dark:bg-[#151412] border border-[#C9A227]/30 shadow-sm text-center">
+            <span className="block text-2xl font-black text-red-500 font-mono">
               {loans.filter((l) => l.status === 'OVERDUE' || (l.status === 'ACTIVE' && new Date(l.dueDate) < new Date())).length}
             </span>
-            <span className="text-[10px] uppercase font-bold text-stone-500">Overdue Books</span>
+            <span className="text-[10px] uppercase font-extrabold text-stone-500">Overdue Books</span>
           </div>
-          <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-purple-900/15 shadow-sm text-center">
-            <span className="block text-2xl font-black text-purple-900 dark:text-amber-400 font-mono">
+          <div className="p-4 rounded-2xl bg-white dark:bg-[#151412] border border-[#C9A227]/30 shadow-sm text-center">
+            <span className="block text-2xl font-black text-stone-900 dark:text-[#C9A227] font-mono">
               {users.length}
             </span>
-            <span className="text-[10px] uppercase font-bold text-stone-500">Members Registered</span>
+            <span className="text-[10px] uppercase font-extrabold text-stone-500">Registered Members</span>
           </div>
-          <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-purple-900/15 shadow-sm text-center">
-            <span className="block text-2xl font-black text-purple-900 dark:text-amber-400 font-mono">
+          <div className="p-4 rounded-2xl bg-white dark:bg-[#151412] border border-[#C9A227]/30 shadow-sm text-center">
+            <span className="block text-2xl font-black text-stone-900 dark:text-[#C9A227] font-mono">
               {requisitions.length}
             </span>
-            <span className="text-[10px] uppercase font-bold text-stone-500">Requisitions</span>
+            <span className="text-[10px] uppercase font-extrabold text-stone-500">Requisitions</span>
           </div>
-          <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-purple-900/15 shadow-sm text-center">
-            <span className="block text-2xl font-black text-emerald-600 font-mono">
+          <div className="p-4 rounded-2xl bg-white dark:bg-[#151412] border border-[#C9A227]/30 shadow-sm text-center">
+            <span className="block text-2xl font-black text-emerald-500 font-mono">
               {stats?.totalVisitors ? stats.totalVisitors.toLocaleString('en-IN') : '14,892'}
             </span>
-            <span className="text-[10px] uppercase font-bold text-stone-500">Portal Visits</span>
+            <span className="text-[10px] uppercase font-extrabold text-stone-500">Portal Visits</span>
           </div>
         </div>
 
-        {/* Master Admin Navigation Tabs */}
-        <div className="flex items-center gap-2 border-b border-purple-900/10 dark:border-slate-800 pb-3 overflow-x-auto scrollbar-none">
+        {/* Master Navigation Tabs */}
+        <div className="flex items-center gap-2 border-b border-[#C9A227]/20 pb-3 overflow-x-auto scrollbar-none">
           <button
             onClick={() => setActiveTab('circulation')}
-            className={`px-5 py-2 rounded-full text-xs font-extrabold cursor-pointer transition-all whitespace-nowrap ${
+            className={`px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-wider cursor-pointer transition-all whitespace-nowrap ${
               activeTab === 'circulation'
-                ? 'bg-purple-900 text-white shadow'
-                : 'bg-white dark:bg-slate-800 text-stone-600 dark:text-purple-200'
+                ? 'bg-gradient-to-r from-[#C9A227] to-[#DDB83C] text-stone-950 shadow'
+                : 'bg-white dark:bg-[#151412] text-stone-600 dark:text-stone-300 border border-stone-200 dark:border-stone-800'
             }`}
           >
             ⚡ Circulation POS & Returns
           </button>
           <button
             onClick={() => setActiveTab('catalog')}
-            className={`px-5 py-2 rounded-full text-xs font-extrabold cursor-pointer transition-all whitespace-nowrap ${
+            className={`px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-wider cursor-pointer transition-all whitespace-nowrap ${
               activeTab === 'catalog'
-                ? 'bg-purple-900 text-white shadow'
-                : 'bg-white dark:bg-slate-800 text-stone-600 dark:text-purple-200'
+                ? 'bg-gradient-to-r from-[#C9A227] to-[#DDB83C] text-stone-950 shadow'
+                : 'bg-white dark:bg-[#151412] text-stone-600 dark:text-stone-300 border border-stone-200 dark:border-stone-800'
             }`}
           >
             📖 Catalog & Racks ({books.length})
           </button>
           <button
             onClick={() => setActiveTab('users')}
-            className={`px-5 py-2 rounded-full text-xs font-extrabold cursor-pointer transition-all whitespace-nowrap ${
+            className={`px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-wider cursor-pointer transition-all whitespace-nowrap ${
               activeTab === 'users'
-                ? 'bg-purple-900 text-white shadow'
-                : 'bg-white dark:bg-slate-800 text-stone-600 dark:text-purple-200'
+                ? 'bg-gradient-to-r from-[#C9A227] to-[#DDB83C] text-stone-950 shadow'
+                : 'bg-white dark:bg-[#151412] text-stone-600 dark:text-stone-300 border border-stone-200 dark:border-stone-800'
             }`}
           >
             👥 Users & Excel Import ({users.length})
           </button>
           <button
             onClick={() => setActiveTab('requisitions')}
-            className={`px-5 py-2 rounded-full text-xs font-extrabold cursor-pointer transition-all whitespace-nowrap ${
+            className={`px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-wider cursor-pointer transition-all whitespace-nowrap ${
               activeTab === 'requisitions'
-                ? 'bg-purple-900 text-white shadow'
-                : 'bg-white dark:bg-slate-800 text-stone-600 dark:text-purple-200'
+                ? 'bg-gradient-to-r from-[#C9A227] to-[#DDB83C] text-stone-950 shadow'
+                : 'bg-white dark:bg-[#151412] text-stone-600 dark:text-stone-300 border border-stone-200 dark:border-stone-800'
             }`}
           >
             📋 Book Requisitions ({requisitions.length})
           </button>
           <button
             onClick={() => setActiveTab('editorial')}
-            className={`px-5 py-2 rounded-full text-xs font-extrabold cursor-pointer transition-all whitespace-nowrap ${
+            className={`px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-wider cursor-pointer transition-all whitespace-nowrap ${
               activeTab === 'editorial'
-                ? 'bg-purple-900 text-white shadow'
-                : 'bg-white dark:bg-slate-800 text-stone-600 dark:text-purple-200'
+                ? 'bg-gradient-to-r from-[#C9A227] to-[#DDB83C] text-stone-950 shadow'
+                : 'bg-white dark:bg-[#151412] text-stone-600 dark:text-stone-300 border border-stone-200 dark:border-stone-800'
             }`}
           >
             ✍️ Editorial & Bulletins
@@ -389,8 +385,8 @@ export default function AdminCommandCenterPage() {
         {activeTab === 'circulation' && (
           <div className="space-y-6">
             {/* Quick Issue Bar */}
-            <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-purple-900/15 shadow-md">
-              <h3 className="font-extrabold text-base font-serif text-purple-950 dark:text-white mb-3">
+            <div className="bg-white dark:bg-[#151412] p-6 sm:p-7 rounded-3xl border border-[#C9A227]/30 shadow-md">
+              <h3 className="font-extrabold text-base font-serif text-stone-900 dark:text-white mb-3">
                 Quick Issue Book (Desk POS Scanner)
               </h3>
 
@@ -414,7 +410,7 @@ export default function AdminCommandCenterPage() {
                     required
                     value={issueBookId}
                     onChange={(e) => setIssueBookId(e.target.value)}
-                    className="w-full p-2.5 rounded-xl border border-purple-900/20 bg-purple-50/50 dark:bg-slate-800 font-bold"
+                    className="w-full p-2.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-900 font-bold text-stone-900 dark:text-white outline-none focus:border-[#C9A227]"
                   >
                     <option value="">-- Choose Book --</option>
                     {books
@@ -434,8 +430,8 @@ export default function AdminCommandCenterPage() {
                     required
                     value={issueUsername}
                     onChange={(e) => setIssueUsername(e.target.value)}
-                    placeholder="e.g. student, 001, SUN2026101"
-                    className="w-full p-2.5 rounded-xl border border-purple-900/20 bg-purple-50/50 dark:bg-slate-800 font-bold"
+                    placeholder="e.g. student, 001"
+                    className="w-full p-2.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-900 font-bold text-stone-900 dark:text-white outline-none focus:border-[#C9A227]"
                   />
                 </div>
 
@@ -447,14 +443,14 @@ export default function AdminCommandCenterPage() {
                     max={60}
                     value={issueDays}
                     onChange={(e) => setIssueDays(Number(e.target.value))}
-                    className="w-full p-2.5 rounded-xl border border-purple-900/20 bg-purple-50/50 dark:bg-slate-800 font-bold"
+                    className="w-full p-2.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-900 font-bold text-stone-900 dark:text-white outline-none focus:border-[#C9A227]"
                   />
                 </div>
 
                 <div className="flex items-end">
                   <button
                     type="submit"
-                    className="w-full py-2.5 bg-gradient-to-r from-purple-800 to-indigo-900 hover:from-purple-700 hover:to-indigo-800 text-white font-extrabold rounded-xl shadow cursor-pointer"
+                    className="w-full py-2.5 bg-[#C9A227] hover:bg-[#DDB83C] text-stone-950 font-black uppercase tracking-wider rounded-xl shadow cursor-pointer transition-all"
                   >
                     Issue Book & Generate Loan
                   </button>
@@ -464,13 +460,13 @@ export default function AdminCommandCenterPage() {
 
             {/* Active Loans Ledger */}
             <div className="space-y-3">
-              <h3 className="font-extrabold text-base font-serif text-purple-950 dark:text-white">
+              <h3 className="font-extrabold text-base font-serif text-stone-900 dark:text-white">
                 Active Circulation Loans Ledger ({loans.length})
               </h3>
 
-              <div className="bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border border-purple-900/15 shadow">
+              <div className="bg-white dark:bg-[#151412] rounded-3xl overflow-hidden border border-[#C9A227]/30 shadow">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-purple-50 dark:bg-slate-800 text-purple-950 dark:text-amber-400 border-b border-purple-100 font-extrabold">
+                  <thead className="bg-stone-100 dark:bg-stone-900 text-stone-900 dark:text-[#C9A227] border-b border-stone-200 dark:border-stone-800 font-extrabold">
                     <tr>
                       <th className="p-3.5">Book Title</th>
                       <th className="p-3.5">Borrower</th>
@@ -480,12 +476,12 @@ export default function AdminCommandCenterPage() {
                       <th className="p-3.5 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-purple-900/10 dark:divide-slate-800">
+                  <tbody className="divide-y divide-stone-200 dark:divide-stone-800">
                     {loans.map((loan) => {
                       const isOverdue = loan.status === 'OVERDUE' || (loan.status === 'ACTIVE' && new Date(loan.dueDate) < new Date());
                       return (
-                        <tr key={loan.id} className="hover:bg-purple-50/50 dark:hover:bg-slate-800/50">
-                          <td className="p-3.5 font-bold text-purple-950 dark:text-white">{loan.bookTitle}</td>
+                        <tr key={loan.id} className="hover:bg-stone-50 dark:hover:bg-stone-900/60">
+                          <td className="p-3.5 font-bold text-stone-900 dark:text-white">{loan.bookTitle}</td>
                           <td className="p-3.5">
                             <span className="font-bold">{loan.userName}</span>
                             <span className="block text-[10px] text-stone-500">ID: {loan.username} • {loan.userRole}</span>
@@ -494,7 +490,7 @@ export default function AdminCommandCenterPage() {
                           <td className="p-3.5">{new Date(loan.dueDate).toLocaleDateString('en-IN')}</td>
                           <td className="p-3.5">
                             {loan.status === 'RETURNED' ? (
-                              <span className="px-2 py-0.5 rounded bg-stone-100 text-stone-700 font-bold text-[10px]">
+                              <span className="px-2 py-0.5 rounded bg-stone-100 dark:bg-stone-800 text-stone-600 font-bold text-[10px]">
                                 Returned
                               </span>
                             ) : isOverdue ? (
@@ -511,7 +507,7 @@ export default function AdminCommandCenterPage() {
                             {loan.status !== 'RETURNED' && (
                               <button
                                 onClick={() => handleReturnBook(loan.id)}
-                                className="px-3 py-1 bg-purple-900 hover:bg-purple-800 text-white font-bold text-[11px] rounded-full cursor-pointer"
+                                className="px-3 py-1 bg-[#C9A227] text-stone-950 font-black uppercase text-[10px] rounded-full cursor-pointer"
                               >
                                 Return & Settle
                               </button>
@@ -530,21 +526,19 @@ export default function AdminCommandCenterPage() {
         {/* TAB 2: CATALOG & RACKS */}
         {activeTab === 'catalog' && (
           <div className="space-y-6">
-            {/* Add Book Form */}
-            <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-purple-900/15 shadow-md">
-              <h3 className="font-extrabold text-base font-serif text-purple-950 dark:text-white mb-3">
+            <div className="bg-white dark:bg-[#151412] p-6 rounded-3xl border border-[#C9A227]/30 shadow-md">
+              <h3 className="font-extrabold text-base font-serif text-stone-900 dark:text-white mb-3">
                 Catalog New Book or Digital Resource
               </h3>
               <form onSubmit={handleAddBook} className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                 <div>
-                  <label className="block font-bold mb-1">Book / Resource Title *</label>
+                  <label className="block font-bold mb-1">Title *</label>
                   <input
                     type="text"
                     required
                     value={newBookTitle}
                     onChange={(e) => setNewBookTitle(e.target.value)}
-                    placeholder="Title"
-                    className="w-full p-2.5 rounded-xl border border-purple-900/20 bg-purple-50/50 dark:bg-slate-800 font-bold"
+                    className="w-full p-2.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-900 font-bold"
                   />
                 </div>
                 <div>
@@ -554,8 +548,7 @@ export default function AdminCommandCenterPage() {
                     required
                     value={newBookAuthor}
                     onChange={(e) => setNewBookAuthor(e.target.value)}
-                    placeholder="Author Name"
-                    className="w-full p-2.5 rounded-xl border border-purple-900/20 bg-purple-50/50 dark:bg-slate-800 font-bold"
+                    className="w-full p-2.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-900 font-bold"
                   />
                 </div>
                 <div>
@@ -563,7 +556,7 @@ export default function AdminCommandCenterPage() {
                   <select
                     value={newBookCategory}
                     onChange={(e) => setNewBookCategory(e.target.value)}
-                    className="w-full p-2.5 rounded-xl border border-purple-900/20 bg-purple-50/50 dark:bg-slate-800 font-bold"
+                    className="w-full p-2.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-900 font-bold"
                   >
                     <option value="library">Digital Library</option>
                     <option value="science">Science</option>
@@ -575,13 +568,13 @@ export default function AdminCommandCenterPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block font-bold mb-1">Shelf / Rack Location (Physical)</label>
+                  <label className="block font-bold mb-1">Shelf / Rack Location</label>
                   <input
                     type="text"
                     value={newBookLocation}
                     onChange={(e) => setNewBookLocation(e.target.value)}
                     placeholder="e.g. Rack 4, Shelf B"
-                    className="w-full p-2.5 rounded-xl border border-purple-900/20 bg-purple-50/50 dark:bg-slate-800 font-bold"
+                    className="w-full p-2.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-900 font-bold"
                   />
                 </div>
                 <div>
@@ -591,17 +584,17 @@ export default function AdminCommandCenterPage() {
                     min={1}
                     value={newBookCopies}
                     onChange={(e) => setNewBookCopies(Number(e.target.value))}
-                    className="w-full p-2.5 rounded-xl border border-purple-900/20 bg-purple-50/50 dark:bg-slate-800 font-bold"
+                    className="w-full p-2.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-900 font-bold"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold mb-1">Resource URL (if Digital / OER)</label>
+                  <label className="block font-bold mb-1">Resource URL (Optional)</label>
                   <input
                     type="url"
                     value={newBookHref}
                     onChange={(e) => setNewBookHref(e.target.value)}
                     placeholder="https://..."
-                    className="w-full p-2.5 rounded-xl border border-purple-900/20 bg-purple-50/50 dark:bg-slate-800 font-bold"
+                    className="w-full p-2.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-900 font-bold"
                   />
                 </div>
                 <div className="sm:col-span-3">
@@ -610,14 +603,13 @@ export default function AdminCommandCenterPage() {
                     rows={2}
                     value={newBookDesc}
                     onChange={(e) => setNewBookDesc(e.target.value)}
-                    placeholder="Short description..."
-                    className="w-full p-2.5 rounded-xl border border-purple-900/20 bg-purple-50/50 dark:bg-slate-800 font-bold"
+                    className="w-full p-2.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-900 font-bold"
                   />
                 </div>
                 <div className="sm:col-span-3">
                   <button
                     type="submit"
-                    className="px-6 py-2.5 bg-gradient-to-r from-purple-800 to-indigo-900 text-white font-extrabold rounded-full shadow cursor-pointer"
+                    className="px-6 py-2.5 bg-[#C9A227] text-stone-950 font-black uppercase text-xs rounded-full shadow cursor-pointer"
                   >
                     + Add to School Catalog
                   </button>
@@ -625,10 +617,9 @@ export default function AdminCommandCenterPage() {
               </form>
             </div>
 
-            {/* Catalog Table */}
-            <div className="bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border border-purple-900/15 shadow">
+            <div className="bg-white dark:bg-[#151412] rounded-3xl overflow-hidden border border-[#C9A227]/30 shadow">
               <table className="w-full text-left text-xs">
-                <thead className="bg-purple-50 dark:bg-slate-800 text-purple-950 dark:text-amber-400 border-b border-purple-100 font-extrabold">
+                <thead className="bg-stone-100 dark:bg-stone-900 text-stone-900 dark:text-[#C9A227] border-b border-stone-200 dark:border-stone-800 font-extrabold">
                   <tr>
                     <th className="p-3.5">Title</th>
                     <th className="p-3.5">Author</th>
@@ -637,13 +628,13 @@ export default function AdminCommandCenterPage() {
                     <th className="p-3.5">Copies</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-purple-900/10 dark:divide-slate-800">
+                <tbody className="divide-y divide-stone-200 dark:divide-stone-800">
                   {books.map((book) => (
-                    <tr key={book.id} className="hover:bg-purple-50/50 dark:hover:bg-slate-800/50">
-                      <td className="p-3.5 font-bold text-purple-950 dark:text-white">{book.title}</td>
+                    <tr key={book.id} className="hover:bg-stone-50 dark:hover:bg-stone-900/60">
+                      <td className="p-3.5 font-bold text-stone-900 dark:text-white">{book.title}</td>
                       <td className="p-3.5 text-stone-600 dark:text-stone-300">{book.author}</td>
                       <td className="p-3.5">
-                        <span className="px-2 py-0.5 rounded-full bg-purple-100 dark:bg-purple-950 text-purple-900 font-bold text-[10px]">
+                        <span className="px-2 py-0.5 rounded-full bg-[#C9A227]/20 text-[#C9A227] font-bold text-[10px]">
                           {book.tag}
                         </span>
                       </td>
@@ -659,24 +650,23 @@ export default function AdminCommandCenterPage() {
           </div>
         )}
 
-        {/* TAB 3: USERS & BULK IMPORT */}
+        {/* TAB 3: USERS */}
         {activeTab === 'users' && (
           <div className="space-y-6">
-            {/* Bulk Upload Box */}
-            <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-purple-900/15 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="bg-white dark:bg-[#151412] p-6 rounded-3xl border border-[#C9A227]/30 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
               <div>
-                <h3 className="font-extrabold text-base font-serif text-purple-950 dark:text-white">
+                <h3 className="font-extrabold text-base font-serif text-stone-900 dark:text-white">
                   Bulk User & Student Registry Import
                 </h3>
                 <p className="text-xs text-stone-500">
                   Upload an Excel (.xlsx, .xls) spreadsheet containing Name, Registration ID, Role, Class, Section, Email.
                 </p>
                 {uploadStatus && (
-                  <p className="text-xs font-bold text-emerald-600 mt-2">{uploadStatus}</p>
+                  <p className="text-xs font-bold text-emerald-500 mt-2">{uploadStatus}</p>
                 )}
               </div>
 
-              <label className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-purple-800 to-indigo-900 hover:from-purple-700 hover:to-indigo-800 text-white font-extrabold text-xs cursor-pointer shadow">
+              <label className="flex items-center gap-2 px-6 py-3 rounded-full bg-[#C9A227] hover:bg-[#DDB83C] text-stone-950 font-black text-xs uppercase tracking-wider cursor-pointer shadow">
                 <Upload className="w-4 h-4" />
                 <span>{uploading ? 'Processing...' : 'Upload Excel Sheet'}</span>
                 <input
@@ -688,10 +678,9 @@ export default function AdminCommandCenterPage() {
               </label>
             </div>
 
-            {/* Users Table */}
-            <div className="bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border border-purple-900/15 shadow">
+            <div className="bg-white dark:bg-[#151412] rounded-3xl overflow-hidden border border-[#C9A227]/30 shadow">
               <table className="w-full text-left text-xs">
-                <thead className="bg-purple-50 dark:bg-slate-800 text-purple-950 dark:text-amber-400 border-b border-purple-100 font-extrabold">
+                <thead className="bg-stone-100 dark:bg-stone-900 text-stone-900 dark:text-[#C9A227] border-b border-stone-200 dark:border-stone-800 font-extrabold">
                   <tr>
                     <th className="p-3.5">Name</th>
                     <th className="p-3.5">Registration ID</th>
@@ -700,13 +689,13 @@ export default function AdminCommandCenterPage() {
                     <th className="p-3.5">Email</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-purple-900/10 dark:divide-slate-800">
+                <tbody className="divide-y divide-stone-200 dark:divide-stone-800">
                   {users.map((u) => (
-                    <tr key={u.id} className="hover:bg-purple-50/50 dark:hover:bg-slate-800/50">
-                      <td className="p-3.5 font-bold text-purple-950 dark:text-white">{u.name}</td>
+                    <tr key={u.id} className="hover:bg-stone-50 dark:hover:bg-stone-900/60">
+                      <td className="p-3.5 font-bold text-stone-900 dark:text-white">{u.name}</td>
                       <td className="p-3.5 font-mono">{u.username}</td>
                       <td className="p-3.5">
-                        <span className="px-2 py-0.5 rounded-full bg-purple-100 text-purple-900 font-bold text-[10px]">
+                        <span className="px-2 py-0.5 rounded-full bg-[#C9A227]/20 text-[#C9A227] font-bold text-[10px]">
                           {u.roleLabel}
                         </span>
                       </td>
@@ -726,7 +715,7 @@ export default function AdminCommandCenterPage() {
         {activeTab === 'requisitions' && (
           <div className="space-y-4">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-              <h3 className="font-extrabold text-lg font-serif text-purple-950 dark:text-white">
+              <h3 className="font-extrabold text-lg font-serif text-stone-900 dark:text-white">
                 Book Requisitions Pipeline ({filteredRequisitions.length})
               </h3>
 
@@ -734,7 +723,7 @@ export default function AdminCommandCenterPage() {
                 <select
                   value={reqFilter}
                   onChange={(e) => setReqFilter(e.target.value)}
-                  className="p-2 rounded-xl text-xs border border-purple-900/20 bg-white dark:bg-slate-800 font-bold"
+                  className="p-2 rounded-xl text-xs border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 font-bold"
                 >
                   <option value="">All Statuses</option>
                   <option value="Pending">Pending</option>
@@ -745,16 +734,16 @@ export default function AdminCommandCenterPage() {
 
                 <a
                   href="/api/requisitions/export"
-                  className="px-4 py-2 bg-amber-400 text-stone-950 rounded-xl font-bold text-xs flex items-center gap-1.5 shadow"
+                  className="px-4 py-2 bg-[#C9A227] text-stone-950 rounded-xl font-bold text-xs flex items-center gap-1.5 shadow"
                 >
                   <Download className="w-3.5 h-3.5" /> Export Excel
                 </a>
               </div>
             </div>
 
-            <div className="bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border border-purple-900/15 shadow">
+            <div className="bg-white dark:bg-[#151412] rounded-3xl overflow-hidden border border-[#C9A227]/30 shadow">
               <table className="w-full text-left text-xs">
-                <thead className="bg-purple-50 dark:bg-slate-800 text-purple-950 dark:text-amber-400 border-b border-purple-100 font-extrabold">
+                <thead className="bg-stone-100 dark:bg-stone-900 text-stone-900 dark:text-[#C9A227] border-b border-stone-200 dark:border-stone-800 font-extrabold">
                   <tr>
                     <th className="p-3.5">Book Title</th>
                     <th className="p-3.5">Author & Publication</th>
@@ -763,11 +752,11 @@ export default function AdminCommandCenterPage() {
                     <th className="p-3.5 text-right">Update Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-purple-900/10 dark:divide-slate-800">
+                <tbody className="divide-y divide-stone-200 dark:divide-stone-800">
                   {filteredRequisitions.map((req) => (
-                    <tr key={req.id} className="hover:bg-purple-50/50 dark:hover:bg-slate-800/50">
+                    <tr key={req.id} className="hover:bg-stone-50 dark:hover:bg-stone-900/60">
                       <td className="p-3.5">
-                        <strong className="block text-purple-950 dark:text-white font-bold">{req.title}</strong>
+                        <strong className="block text-stone-900 dark:text-white font-bold">{req.title}</strong>
                         {req.note && <span className="text-[11px] text-stone-500 italic block">{req.note}</span>}
                       </td>
                       <td className="p-3.5">
@@ -826,17 +815,17 @@ export default function AdminCommandCenterPage() {
         {/* TAB 5: EDITORIAL */}
         {activeTab === 'editorial' && (
           <div className="space-y-6">
-            <h3 className="font-extrabold text-lg font-serif text-purple-950 dark:text-white">
+            <h3 className="font-extrabold text-lg font-serif text-stone-900 dark:text-white">
               Editorial Curation Suite (Authors & Bulletins)
             </h3>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               {authors.map((a) => (
-                <div key={a.id} className="p-5 bg-white dark:bg-slate-900 rounded-2xl border border-purple-900/15 shadow">
-                  <span className="text-xs font-black uppercase bg-purple-900 text-white px-2.5 py-0.5 rounded-full">
+                <div key={a.id} className="p-5 bg-white dark:bg-[#151412] rounded-2xl border border-[#C9A227]/30 shadow">
+                  <span className="text-xs font-black uppercase bg-[#C9A227] text-stone-950 px-2.5 py-0.5 rounded-full">
                     Classes {a.group}
                   </span>
-                  <h4 className="font-bold text-base text-purple-950 dark:text-white mt-2">{a.name}</h4>
+                  <h4 className="font-bold text-base text-stone-900 dark:text-white mt-2">{a.name}</h4>
                   <p className="text-xs text-stone-600 dark:text-stone-300 line-clamp-3 mt-1">{a.note}</p>
                 </div>
               ))}
@@ -847,7 +836,7 @@ export default function AdminCommandCenterPage() {
 
       <Footer />
 
-      {/* Global Modals */}
+      {/* Modals */}
       <TalkToLibrarianModal
         isOpen={isLibrarianChatOpen}
         onClose={() => setIsLibrarianChatOpen(false)}

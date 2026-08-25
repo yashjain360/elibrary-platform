@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
+import SmoothScroll from '@/components/providers/SmoothScroll';
+import { SearchProvider } from '@/components/ui/GlobalSearch';
 
 export const metadata: Metadata = {
   title: 'Sunbeam School, Sarnath | E-Library & Institutional Knowledge OS',
@@ -30,7 +32,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-theme="light">
+    <html lang="en" className="dark" data-theme="dark">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -39,8 +41,12 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="antialiased selection:bg-purple-600 selection:text-white">
-        {children}
+      <body className="antialiased selection:bg-[#C9A227] selection:text-stone-950 min-h-screen">
+        <SmoothScroll>
+          <SearchProvider>
+            {children}
+          </SearchProvider>
+        </SmoothScroll>
       </body>
     </html>
   );

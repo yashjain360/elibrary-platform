@@ -1,8 +1,22 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
-import { Search, Mic, MicOff, Filter, Library, Newspaper, Bot, Baby, GraduationCap, BookOpen, X } from 'lucide-react';
-import { Book, BookCategory } from '@/types';
+import React, { useState } from 'react';
+import {
+  Search,
+  Mic,
+  MicOff,
+  Sparkles,
+  BookOpen,
+  Newspaper,
+  Bot,
+  Baby,
+  GraduationCap,
+  FileText,
+  Layers,
+  X,
+} from 'lucide-react';
+import { Book } from '@/types';
+import MotionReveal from '@/components/ui/MotionReveal';
 
 interface SearchSectionProps {
   books: Book[];
@@ -21,28 +35,29 @@ export default function SearchSection({
 }: SearchSectionProps) {
   const [isListening, setIsListening] = useState(false);
   const [showSuggestions, setShowSuggestions] = useState(false);
-  const searchContainerRef = useRef<HTMLDivElement>(null);
 
-  const categories: Array<{ id: string; label: string; icon: any }> = [
-    { id: 'all', label: 'All Resources', icon: BookOpen },
-    { id: 'library', label: 'Digital Libraries', icon: Library },
-    { id: 'news', label: 'Newspapers', icon: Newspaper },
-    { id: 'ai', label: 'AI Tools', icon: Bot },
-    { id: 'kids', label: 'Kids Zone', icon: Baby },
-    { id: 'exam', label: 'Exam Corner', icon: GraduationCap },
-    { id: 'periodicals', label: 'Periodicals', icon: BookOpen },
+  const categories = [
+    { id: 'all', label: 'All Catalog', icon: Layers },
+    { id: 'library', label: 'Digital Repositories', icon: BookOpen },
+    { id: 'news', label: 'Newspapers & Current Affairs', icon: Newspaper },
+    { id: 'ai', label: 'AI Study Tools', icon: Bot },
+    { id: 'kids', label: 'Kids Zone (Classes 1–5)', icon: Baby },
+    { id: 'exam', label: 'Exam Corner & CBSE', icon: GraduationCap },
+    { id: 'periodicals', label: 'Teacher Periodicals', icon: FileText },
   ];
 
   // Voice Search via Web Speech API
   const handleVoiceSearch = () => {
-    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-    if (!SpeechRecognition) {
-      alert('Voice recognition is not supported by your current browser. Please try Chrome or Edge.');
+    if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+      alert('Voice search is not supported on this browser. Please type your query.');
       return;
     }
 
+    const SpeechRecognition =
+      (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     const recognition = new SpeechRecognition();
     recognition.lang = 'en-IN';
+    recognition.continuous = false;
     recognition.interimResults = false;
 
     recognition.onstart = () => setIsListening(true);
@@ -52,128 +67,125 @@ export default function SearchSection({
     recognition.onresult = (event: any) => {
       const transcript = event.results[0][0].transcript;
       onSearchChange(transcript);
-      setShowSuggestions(true);
+      setIsListening(false);
     };
 
     recognition.start();
   };
 
-  // Close suggestions when clicked outside
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (searchContainerRef.current && !searchContainerRef.current.contains(event.target as Node)) {
-        setShowSuggestions(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
-
   const suggestions = searchQuery.trim()
     ? books
-        .filter(
-          (b) =>
-            b.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            b.author.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            b.tag.toLowerCase().includes(searchQuery.toLowerCase())
-        )
-        .slice(0, 6)
+        .filter((b) => b.title.toLowerCase().includes(searchQuery.toLowerCase().trim()))
+        .slice(0, 5)
     : [];
 
   return (
-    <div id="catalog" className="max-w-7xl mx-auto px-4 -mt-8 relative z-30">
-      <div className="bg-[#F6F1E4] dark:bg-[#101A30] rounded-3xl p-6 shadow-2xl border border-purple-900/15 dark:border-amber-500/20 backdrop-blur-xl">
-        {/* Search Input Bar */}
-        <div ref={searchContainerRef} className="relative mb-5">
-          <div className="flex items-center gap-3 bg-white dark:bg-slate-900/90 rounded-full px-5 py-3 shadow-inner border border-purple-900/15 dark:border-white/10 focus-within:ring-2 focus-within:ring-purple-600 dark:focus-within:ring-amber-400 transition-all">
-            <Search className="w-5 h-5 text-purple-900 dark:text-amber-400 shrink-0" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => {
-                onSearchChange(e.target.value);
-                setShowSuggestions(true);
-              }}
-              onFocus={() => setShowSuggestions(true)}
-              placeholder="Search by book title, author, subject, NCERT grade, or physical shelf..."
-              className="w-full bg-transparent text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-stone-500 text-sm sm:text-base outline-none font-medium"
-            />
-
-            {searchQuery && (
-              <button
-                onClick={() => onSearchChange('')}
-                className="text-stone-400 hover:text-stone-700 dark:hover:text-white p-1"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            )}
-
-            {/* Voice Mic Button */}
-            <button
-              onClick={handleVoiceSearch}
-              className={`p-2.5 rounded-full text-white cursor-pointer transition-all shadow-sm shrink-0 ${
-                isListening
-                  ? 'bg-red-500 animate-pulse'
-                  : 'bg-gradient-to-r from-purple-700 to-pink-600 hover:scale-105'
-              }`}
-              title="Voice Search (English / Hindi)"
-            >
-              {isListening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
-            </button>
+    <section id="catalog" className="max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-10 scroll-mt-24">
+      <MotionReveal direction="up" delay={0.1}>
+        <div className="bg-white dark:bg-[#151412] p-6 sm:p-8 rounded-3xl border border-[#C9A227]/30 shadow-xl space-y-6">
+          {/* Section Header */}
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div>
+              <span className="text-xs font-black uppercase tracking-widest text-[#C9A227] flex items-center gap-1.5 mb-1">
+                <Sparkles className="w-3.5 h-3.5" /> Live Knowledge Discovery
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold font-serif text-stone-900 dark:text-white">
+                Explore The Sunbeam Sarnath Digital & Physical Catalog
+              </h2>
+            </div>
           </div>
 
-          {/* Suggestions Dropdown */}
-          {showSuggestions && suggestions.length > 0 && (
-            <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-purple-900/15 dark:border-amber-500/30 overflow-hidden z-50 animate-in fade-in slide-in-from-top-2 duration-150">
-              <div className="p-2 text-[11px] font-extrabold uppercase tracking-wider text-purple-900 dark:text-amber-400 bg-purple-50 dark:bg-slate-800 border-b border-purple-100 dark:border-slate-700">
-                Matching Catalog Titles & Repositories
-              </div>
-              <div className="divide-y divide-stone-100 dark:divide-slate-800">
-                {suggestions.map((item) => (
+          {/* Search Input Bar */}
+          <div className="relative">
+            <div className="flex items-center gap-3 bg-stone-50 dark:bg-[#0C0B0A] border-2 border-[#C9A227]/30 focus-within:border-[#C9A227] rounded-2xl p-3 sm:p-4 transition-all shadow-inner">
+              <Search className="w-5 h-5 text-[#C9A227] shrink-0" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => onSearchChange(e.target.value)}
+                onFocus={() => setShowSuggestions(true)}
+                placeholder="Search by title, author, subject, rack location, NCERT curriculum (e.g., Physics, Class 10)..."
+                className="w-full bg-transparent text-stone-900 dark:text-white text-sm sm:text-base outline-none font-medium placeholder:text-stone-400"
+              />
+
+              {searchQuery && (
+                <button
+                  onClick={() => onSearchChange('')}
+                  className="p-1 rounded-full text-stone-400 hover:text-stone-600 dark:hover:text-white cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
+
+              <button
+                type="button"
+                onClick={handleVoiceSearch}
+                className={`p-2 rounded-xl transition-all cursor-pointer ${
+                  isListening
+                    ? 'bg-red-500 text-white animate-pulse'
+                    : 'bg-[#C9A227]/15 hover:bg-[#C9A227]/30 text-[#C9A227]'
+                }`}
+                title="Voice Search"
+              >
+                {isListening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+              </button>
+            </div>
+
+            {/* Suggestions Dropdown */}
+            {showSuggestions && suggestions.length > 0 && (
+              <div className="absolute top-full left-0 right-0 z-20 mt-2 bg-white dark:bg-[#151412] border border-[#C9A227]/30 rounded-2xl shadow-2xl p-2 space-y-1">
+                {suggestions.map((b) => (
                   <button
-                    key={item.id}
+                    key={b.id}
                     onClick={() => {
-                      onSearchChange(item.title);
+                      onSearchChange(b.title);
                       setShowSuggestions(false);
                     }}
-                    className="w-full text-left p-3 hover:bg-purple-50 dark:hover:bg-slate-800 flex items-center justify-between gap-3 text-xs cursor-pointer transition-colors"
+                    className="w-full text-left p-2.5 rounded-xl hover:bg-stone-50 dark:hover:bg-stone-900 flex items-center justify-between text-xs transition-colors cursor-pointer"
                   >
-                    <div>
-                      <strong className="block text-purple-950 dark:text-white font-bold">{item.title}</strong>
-                      <span className="text-stone-500 dark:text-stone-400 text-[11px]">{item.author}</span>
-                    </div>
-                    <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-purple-100 dark:bg-purple-950 text-purple-900 dark:text-purple-300">
-                      {item.tag}
-                    </span>
+                    <span className="font-bold text-stone-900 dark:text-white">{b.title}</span>
+                    <span className="text-[10px] text-[#C9A227] font-semibold">{b.author}</span>
                   </button>
                 ))}
               </div>
-            </div>
-          )}
-        </div>
+            )}
+          </div>
 
-        {/* Category Filter Pills */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-          {categories.map((cat) => {
-            const Icon = cat.icon;
-            const isSelected = selectedCategory === cat.id;
-            return (
-              <button
-                key={cat.id}
-                onClick={() => onSelectCategory(cat.id)}
-                className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer transition-all ${
-                  isSelected
-                    ? 'bg-purple-800 dark:bg-amber-500 text-white dark:text-stone-950 shadow-md scale-105'
-                    : 'bg-white/80 dark:bg-slate-800 text-stone-700 dark:text-purple-200 border border-purple-900/10 dark:border-white/10 hover:bg-purple-100'
-                }`}
-              >
-                <Icon className={`w-3.5 h-3.5 ${isSelected ? 'text-amber-300 dark:text-purple-950' : 'text-pink-600'}`} />
-                <span>{cat.label}</span>
-              </button>
-            );
-          })}
+          {/* Category Filter Pills */}
+          <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+            {categories.map((cat) => {
+              const Icon = cat.icon;
+              const isSelected = selectedCategory === cat.id;
+              const count =
+                cat.id === 'all'
+                  ? books.length
+                  : books.filter((b) => b.category === cat.id).length;
+
+              return (
+                <button
+                  key={cat.id}
+                  onClick={() => onSelectCategory(cat.id)}
+                  className={`flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-extrabold whitespace-nowrap cursor-pointer transition-all ${
+                    isSelected
+                      ? 'bg-gradient-to-r from-[#C9A227] to-[#DDB83C] text-stone-950 shadow-md scale-102 font-black'
+                      : 'bg-stone-100 dark:bg-stone-900 text-stone-700 dark:text-stone-300 hover:bg-[#C9A227]/15 hover:text-[#C9A227] border border-stone-200 dark:border-stone-800'
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5 shrink-0" />
+                  <span>{cat.label}</span>
+                  <span
+                    className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
+                      isSelected ? 'bg-stone-950/20 text-stone-950' : 'bg-stone-200 dark:bg-stone-800 text-stone-500'
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
-      </div>
-    </div>
+      </MotionReveal>
+    </section>
   );
 }
