@@ -81,8 +81,12 @@
     scroll-behavior: auto !important;
   }
 
-  .lenis.lenis-smooth [data-lenis-prevent] {
+  .lenis.lenis-smooth [data-lenis-prevent],
+  .overflow-x-auto,
+  table {
     overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-x pan-y !important;
   }
 
   .lenis.lenis-stopped {

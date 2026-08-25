@@ -460,13 +460,16 @@ export default function AdminCommandCenterPage() {
             </div>
 
             {/* Active Loans Ledger */}
-            <div className="space-y-3">
-              <h3 className="font-extrabold text-base font-sans tracking-tight text-stone-900 dark:text-white">
-                Active Circulation Loans Ledger ({loans.length})
-              </h3>
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <h3 className="font-extrabold text-base font-sans tracking-tight text-stone-900 dark:text-white">
+                  Active Circulation Loans Ledger ({loans.length})
+                </h3>
+                <span className="sm:hidden text-[10px] text-[#C9A227] font-bold">Swipe ➔</span>
+              </div>
 
-              <div className="bg-white dark:bg-[#151412] rounded-3xl overflow-hidden border border-[#C9A227]/30 shadow">
-                <table className="w-full text-left text-xs">
+              <div className="bg-white dark:bg-[#151412] rounded-2xl sm:rounded-3xl overflow-x-auto border border-[#C9A227]/30 shadow no-scrollbar" data-lenis-prevent>
+                <table className="w-full min-w-[640px] text-left text-xs whitespace-nowrap">
                   <thead className="bg-stone-100 dark:bg-stone-900 text-stone-900 dark:text-[#C9A227] border-b border-stone-200 dark:border-stone-800 font-extrabold">
                     <tr>
                       <th className="p-3.5">Book Title</th>
@@ -618,8 +621,8 @@ export default function AdminCommandCenterPage() {
               </form>
             </div>
 
-            <div className="bg-white dark:bg-[#151412] rounded-3xl overflow-hidden border border-[#C9A227]/30 shadow">
-              <table className="w-full text-left text-xs">
+            <div className="bg-white dark:bg-[#151412] rounded-2xl sm:rounded-3xl overflow-x-auto border border-[#C9A227]/30 shadow no-scrollbar" data-lenis-prevent>
+              <table className="w-full min-w-[580px] text-left text-xs whitespace-nowrap">
                 <thead className="bg-stone-100 dark:bg-stone-900 text-stone-900 dark:text-[#C9A227] border-b border-stone-200 dark:border-stone-800 font-extrabold">
                   <tr>
                     <th className="p-3.5">Title</th>
@@ -679,8 +682,8 @@ export default function AdminCommandCenterPage() {
               </label>
             </div>
 
-            <div className="bg-white dark:bg-[#151412] rounded-3xl overflow-hidden border border-[#C9A227]/30 shadow">
-              <table className="w-full text-left text-xs">
+            <div className="bg-white dark:bg-[#151412] rounded-2xl sm:rounded-3xl overflow-x-auto border border-[#C9A227]/30 shadow no-scrollbar" data-lenis-prevent>
+              <table className="w-full min-w-[620px] text-left text-xs whitespace-nowrap">
                 <thead className="bg-stone-100 dark:bg-stone-900 text-stone-900 dark:text-[#C9A227] border-b border-stone-200 dark:border-stone-800 font-extrabold">
                   <tr>
                     <th className="p-3.5">Name</th>
@@ -742,8 +745,8 @@ export default function AdminCommandCenterPage() {
               </div>
             </div>
 
-            <div className="bg-white dark:bg-[#151412] rounded-3xl overflow-hidden border border-[#C9A227]/30 shadow">
-              <table className="w-full text-left text-xs">
+            <div className="bg-white dark:bg-[#151412] rounded-2xl sm:rounded-3xl overflow-x-auto border border-[#C9A227]/30 shadow no-scrollbar" data-lenis-prevent>
+              <table className="w-full min-w-[660px] text-left text-xs whitespace-nowrap">
                 <thead className="bg-stone-100 dark:bg-stone-900 text-stone-900 dark:text-[#C9A227] border-b border-stone-200 dark:border-stone-800 font-extrabold">
                   <tr>
                     <th className="p-3.5">Book Title</th>

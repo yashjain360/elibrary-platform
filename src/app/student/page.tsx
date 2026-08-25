@@ -314,17 +314,23 @@ export default function StudentDashboardPage() {
             {returnedHistory.length === 0 ? (
               <p className="text-xs text-stone-500 italic">No returned loans yet.</p>
             ) : (
-              <div className="bg-white dark:bg-[#151412] rounded-3xl overflow-hidden border border-[#C9A227]/30 shadow">
-                <table className="w-full text-left text-xs">
-                  <thead className="bg-stone-100 dark:bg-stone-900 text-stone-900 dark:text-[#C9A227] border-b border-stone-200 dark:border-stone-800 font-extrabold">
-                    <tr>
-                      <th className="p-3.5">Book Title</th>
-                      <th className="p-3.5">Author</th>
-                      <th className="p-3.5">Issued On</th>
-                      <th className="p-3.5">Returned On</th>
-                      <th className="p-3.5">Status</th>
-                    </tr>
-                  </thead>
+              <div className="space-y-2">
+                <div className="sm:hidden flex items-center justify-between text-[11px] text-stone-500 dark:text-stone-400 font-semibold px-1">
+                  <span>📜 Reading History ({returnedHistory.length})</span>
+                  <span className="text-[#C9A227]">Swipe sideways ➔</span>
+                </div>
+
+                <div className="bg-white dark:bg-[#151412] rounded-2xl sm:rounded-3xl overflow-x-auto border border-[#C9A227]/30 shadow no-scrollbar" data-lenis-prevent>
+                  <table className="w-full min-w-[580px] text-left text-xs whitespace-nowrap">
+                    <thead className="bg-stone-100 dark:bg-stone-900 text-stone-900 dark:text-[#C9A227] border-b border-stone-200 dark:border-stone-800 font-extrabold">
+                      <tr>
+                        <th className="p-3.5">Book Title</th>
+                        <th className="p-3.5">Author</th>
+                        <th className="p-3.5">Issued On</th>
+                        <th className="p-3.5">Returned On</th>
+                        <th className="p-3.5">Status</th>
+                      </tr>
+                    </thead>
                   <tbody className="divide-y divide-stone-200 dark:divide-stone-800">
                     {returnedHistory.map((item) => (
                       <tr key={item.id} className="hover:bg-stone-50 dark:hover:bg-stone-900/60">
@@ -342,9 +348,10 @@ export default function StudentDashboardPage() {
                   </tbody>
                 </table>
               </div>
-            )}
-          </div>
-        )}
+            </div>
+          )}
+        </div>
+      )}
       </main>
 
       <Footer />

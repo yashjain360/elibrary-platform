@@ -1,17 +1,19 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
 import {
   BookOpen,
-  Briefcase,
+  Calendar,
   Sparkles,
-  Newspaper,
+  ExternalLink,
   PlusCircle,
   FileSpreadsheet,
-  ExternalLink,
+  Newspaper,
+  CheckCircle2,
+  Clock,
+  Briefcase,
 } from 'lucide-react';
-import { User, BookLoan, Book, BookRequisition } from '@/types';
+import { User, BookLoan, BookRequisition, Book } from '@/types';
 import UtilityBar from '@/components/layout/UtilityBar';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
@@ -31,112 +33,115 @@ export default function FacultyDashboardPage() {
   const [loading, setLoading] = useState(true);
 
   // Modals
-  const [isReaderOpen, setIsReaderOpen] = useState(false);
   const [selectedBook, setSelectedBook] = useState<Book | null>(null);
+  const [isReaderOpen, setIsReaderOpen] = useState(false);
   const [isLibrarianChatOpen, setIsLibrarianChatOpen] = useState(false);
   const [isRequisitionOpen, setIsRequisitionOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
 
   useEffect(() => {
-    fetch('/api/auth/me')
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.user) {
-          setCurrentUser(data.user);
-          fetch(`/api/circulation/loans?username=${data.user.username}`)
-            .then((res) => res.json())
-            .then((lData) => {
-              if (lData.loans) setLoans(lData.loans);
-            });
+    async function loadFacultyData() {
+      try {
+        const [meRes, loansRes, reqRes, booksRes] = await Promise.all([
+          fetch('/api/auth/me'),
+          fetch('/api/circulation/loans?userId=user-employee-1'),
+          fetch('/api/requisitions'),
+          fetch('/api/books?category=Journals%20%26%20Magazines'),
+        ]);
 
-          fetch(`/api/requisitions?username=${data.user.username}`)
-            .then((res) => res.json())
-            .then((rData) => {
-              if (rData.requisitions) setFacultyRequisitions(rData.requisitions);
-            });
+        const meData = await meRes.json();
+        const loansData = await loansRes.json();
+        const reqData = await reqRes.json();
+        const booksData = await booksRes.json();
+
+        if (meData.user) setCurrentUser(meData.user);
+        if (loansData.loans) setLoans(loansData.loans);
+        if (reqData.requisitions) {
+          setFacultyRequisitions(reqData.requisitions);
         }
-      })
-      .catch(console.error)
-      .finally(() => setLoading(false));
-
-    fetch('/api/books?category=periodicals')
-      .then((res) => res.json())
-      .then((bData) => {
-        if (bData.books) setPeriodicals(bData.books);
-      });
+        if (booksData.books) setPeriodicals(booksData.books);
+      } catch (err) {
+        console.error('Error fetching faculty desk data:', err);
+      } finally {
+        setLoading(false);
+      }
+    }
+    loadFacultyData();
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] dark:bg-[#0C0B0A] text-stone-900 dark:text-[#F8F6F2] flex flex-col font-sans transition-colors duration-300">
+    <div className="min-h-screen flex flex-col bg-[#FAF8F5] dark:bg-[#0C0B0A] text-stone-900 dark:text-white selection:bg-[#C9A227] selection:text-stone-950 font-sans">
       <UtilityBar
         user={currentUser}
         onOpenProfile={() => setIsProfileOpen(true)}
         onOpenLogin={() => {}}
         onLogout={async () => {
           await fetch('/api/auth/logout', { method: 'POST' });
-          window.location.href = '/';
+          window.location.href = '/login';
         }}
       />
+
       <Navbar
         user={currentUser}
         onOpenLibrarianChat={() => setIsLibrarianChatOpen(true)}
         onOpenRequisitionModal={() => setIsRequisitionOpen(true)}
       />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
-        {/* Faculty Welcome Banner */}
-        <MotionReveal direction="up" delay={0.1}>
-          <div className="rounded-3xl bg-gradient-to-r from-[#1E1B4B] via-[#2E1065] to-[#151412] text-white p-6 sm:p-8 shadow-2xl border-2 border-[#C9A227]/40 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden">
-            <div className="space-y-2 z-10">
-              <div className="inline-flex items-center gap-1.5 bg-[#C9A227] text-stone-950 text-xs font-black uppercase tracking-wider px-3.5 py-1 rounded-full shadow">
-                <Briefcase className="w-3.5 h-3.5" /> Faculty & Academic Research Suite
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold font-sans tracking-tight">
-                {currentUser?.name || 'Dr. Ramesh Chandra'}
-              </h1>
-              <p className="text-xs sm:text-sm text-stone-300">
-                Department of {currentUser?.subject || 'Science & Technology'} • 10-Book Extended Loan Privilege
-              </p>
-            </div>
-
-            <div className="flex items-center gap-3 z-10 flex-wrap">
-              <button
-                onClick={() => setIsRequisitionOpen(true)}
-                className="flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#C9A227] to-[#DDB83C] hover:from-[#DDB83C] hover:to-[#F0CF5C] text-stone-950 font-black text-xs uppercase tracking-wider shadow-lg cursor-pointer transition-all hover:scale-102 gold-glow"
-              >
-                <PlusCircle className="w-4 h-4" /> Priority Book Requisition
-              </button>
-            </div>
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 space-y-10">
+        {/* Header Title Banner */}
+        <div className="bg-gradient-to-r from-[#1E1B4B] via-[#0C0B0A] to-[#1E1B4B] rounded-3xl p-6 sm:p-8 text-white border-2 border-[#C9A227]/30 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div>
+            <span className="text-[10px] font-black uppercase tracking-widest bg-[#C9A227]/20 text-[#C9A227] px-3 py-1 rounded-full border border-[#C9A227]/40">
+              Departmental Knowledge & Research Suite
+            </span>
+            <h1 className="text-2xl sm:text-3xl font-extrabold font-sans tracking-tight mt-2.5 mb-1 text-white">
+              Faculty & Employee Workspace
+            </h1>
+            <p className="text-xs sm:text-sm text-stone-300">
+              Welcome, {currentUser ? currentUser.name : 'Faculty Member'} • Extended borrowing quota: 10 books / 30 days.
+            </p>
           </div>
-        </MotionReveal>
 
-        {/* Section 1: Active Faculty Loans */}
+          <button
+            onClick={() => setIsRequisitionOpen(true)}
+            className="flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#C9A227] to-[#DDB83C] text-stone-950 font-black text-xs uppercase tracking-wider shadow-lg hover:shadow-xl transition-all cursor-pointer shrink-0"
+          >
+            <PlusCircle className="w-4 h-4" />
+            <span>Submit Book Requisition</span>
+          </button>
+        </div>
+
+        {/* Section 1: Active Faculty Checkouts */}
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="font-extrabold text-lg font-sans tracking-tight text-stone-900 dark:text-white flex items-center gap-2">
-              <BookOpen className="w-5 h-5 text-[#C9A227]" /> Active Loans & Classroom Reserves ({loans.length}/10)
+              <BookOpen className="w-5 h-5 text-[#C9A227]" /> Active Faculty Borrows ({loans.length} / 10 limit)
             </h3>
-            <span className="text-xs text-stone-500">30-Day Extended Loan Period</span>
           </div>
 
           {loans.length === 0 ? (
-            <div className="bg-white dark:bg-[#151412] p-6 rounded-3xl border border-[#C9A227]/30 text-center text-xs text-stone-500">
-              No active faculty loans. You can checkout up to 10 volumes for classroom assignments.
+            <div className="p-8 text-center bg-white dark:bg-[#151412] rounded-3xl border border-[#C9A227]/20">
+              <p className="text-xs text-stone-500">No active physical loans under your faculty ID.</p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {loans.map((loan) => (
                 <div
                   key={loan.id}
-                  className="p-5 rounded-2xl bg-white dark:bg-[#151412] border border-[#C9A227]/30 shadow flex items-center justify-between gap-4"
+                  className="p-5 rounded-3xl bg-white dark:bg-[#151412] border border-[#C9A227]/30 shadow-md flex flex-col justify-between"
                 >
                   <div>
-                    <span className="text-[10px] font-bold text-stone-500 uppercase">Barcode: {loan.copyBarcode}</span>
-                    <h4 className="font-extrabold text-base text-stone-900 dark:text-white">{loan.bookTitle}</h4>
-                    <p className="text-xs text-[#C9A227] font-semibold">{loan.bookAuthor}</p>
-                    <p className="text-[11px] text-stone-500">Due Date: {new Date(loan.dueDate).toLocaleDateString('en-IN')}</p>
+                    <span className="text-[10px] font-mono text-stone-400">Barcode: {loan.copyBarcode || 'SNB-BC-001'}</span>
+                    <h4 className="font-extrabold text-base text-stone-900 dark:text-white mt-1 mb-1">{loan.bookTitle}</h4>
+                    <p className="text-xs text-stone-500 mb-3">{loan.bookAuthor}</p>
+
+                    <div className="flex items-center gap-1.5 text-xs text-stone-600 dark:text-stone-300">
+                      <Calendar className="w-3.5 h-3.5 text-[#C9A227]" />
+                      <span>Due: <strong>{new Date(loan.dueDate).toLocaleDateString('en-IN')}</strong></span>
+                    </div>
                   </div>
-                  <span className="px-3 py-1 bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 font-extrabold text-xs rounded-full">
+
+                  <span className="mt-4 inline-block text-center py-1.5 bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 rounded-full font-bold text-xs">
                     Active Loan
                   </span>
                 </div>
@@ -188,41 +193,48 @@ export default function FacultyDashboardPage() {
             <FileSpreadsheet className="w-5 h-5 text-[#C9A227]" /> Your Submitted Departmental Requisitions ({facultyRequisitions.length})
           </h3>
 
-          <div className="bg-white dark:bg-[#151412] rounded-3xl overflow-hidden border border-[#C9A227]/30 shadow">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-stone-100 dark:bg-stone-900 text-stone-900 dark:text-[#C9A227] border-b border-stone-200 dark:border-stone-800 font-extrabold">
-                <tr>
-                  <th className="p-3.5">Title</th>
-                  <th className="p-3.5">Author</th>
-                  <th className="p-3.5">Publication</th>
-                  <th className="p-3.5">Requested Date</th>
-                  <th className="p-3.5">Status</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-stone-200 dark:divide-stone-800">
-                {facultyRequisitions.map((req) => (
-                  <tr key={req.id} className="hover:bg-stone-50 dark:hover:bg-stone-900/60">
-                    <td className="p-3.5 font-bold text-stone-900 dark:text-white">{req.title}</td>
-                    <td className="p-3.5 text-stone-600 dark:text-stone-300">{req.author}</td>
-                    <td className="p-3.5">{req.publication}</td>
-                    <td className="p-3.5">{new Date(req.requestedAt).toLocaleDateString('en-IN')}</td>
-                    <td className="p-3.5">
-                      <span
-                        className={`px-2.5 py-0.5 rounded-full font-bold text-[10px] ${
-                          req.status === 'Procured'
-                            ? 'bg-emerald-100 text-emerald-800'
-                            : req.status === 'Approved'
-                            ? 'bg-blue-100 text-blue-800'
-                            : 'bg-amber-100 text-amber-800'
-                        }`}
-                      >
-                        {req.status}
-                      </span>
-                    </td>
+          <div className="space-y-2">
+            <div className="sm:hidden flex items-center justify-between text-[11px] text-stone-500 dark:text-stone-400 font-semibold px-1">
+              <span>📋 {facultyRequisitions.length} Requisitions</span>
+              <span className="text-[#C9A227]">Swipe horizontally ➔</span>
+            </div>
+
+            <div className="bg-white dark:bg-[#151412] rounded-2xl sm:rounded-3xl overflow-x-auto border border-[#C9A227]/30 shadow no-scrollbar" data-lenis-prevent>
+              <table className="w-full min-w-[580px] text-left text-xs whitespace-nowrap">
+                <thead className="bg-stone-100 dark:bg-stone-900 text-stone-900 dark:text-[#C9A227] border-b border-stone-200 dark:border-stone-800 font-extrabold">
+                  <tr>
+                    <th className="p-3.5">Title</th>
+                    <th className="p-3.5">Author</th>
+                    <th className="p-3.5">Publication</th>
+                    <th className="p-3.5">Requested Date</th>
+                    <th className="p-3.5">Status</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-stone-200 dark:divide-stone-800">
+                  {facultyRequisitions.map((req) => (
+                    <tr key={req.id} className="hover:bg-stone-50 dark:hover:bg-stone-900/60">
+                      <td className="p-3.5 font-bold text-stone-900 dark:text-white">{req.title}</td>
+                      <td className="p-3.5 text-stone-600 dark:text-stone-300">{req.author}</td>
+                      <td className="p-3.5">{req.publication}</td>
+                      <td className="p-3.5">{new Date(req.requestedAt).toLocaleDateString('en-IN')}</td>
+                      <td className="p-3.5">
+                        <span
+                          className={`px-2.5 py-0.5 rounded-full font-bold text-[10px] ${
+                            req.status === 'Procured'
+                              ? 'bg-emerald-100 text-emerald-800'
+                              : req.status === 'Approved'
+                              ? 'bg-blue-100 text-blue-800'
+                              : 'bg-amber-100 text-amber-800'
+                          }`}
+                        >
+                          {req.status}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </main>
@@ -249,7 +261,7 @@ export default function FacultyDashboardPage() {
         user={currentUser}
         onLogout={async () => {
           await fetch('/api/auth/logout', { method: 'POST' });
-          window.location.href = '/';
+          window.location.href = '/login';
         }}
       />
       <LibriAIChatWidget user={currentUser} onOpenLibrarianChat={() => setIsLibrarianChatOpen(true)} />

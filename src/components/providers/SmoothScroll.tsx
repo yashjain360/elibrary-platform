@@ -22,7 +22,9 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
           Boolean(node.closest?.('[role="dialog"]')) ||
           Boolean(node.closest?.('.fixed')) ||
           Boolean(node.closest?.('.overflow-y-auto')) ||
-          Boolean(node.closest?.('.overflow-auto'))
+          Boolean(node.closest?.('.overflow-x-auto')) ||
+          Boolean(node.closest?.('.overflow-auto')) ||
+          Boolean(node.closest?.('table'))
         );
       },
     });
