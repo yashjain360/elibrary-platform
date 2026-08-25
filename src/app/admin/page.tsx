@@ -29,6 +29,7 @@ import Footer from '@/components/layout/Footer';
 import TalkToLibrarianModal from '@/components/chat/TalkToLibrarianModal';
 import ProfileModal from '@/components/layout/ProfileModal';
 import LibriAIChatWidget from '@/components/ai/LibriAIChatWidget';
+import WhatsAppFloatingButton from '@/components/ui/WhatsAppFloatingButton';
 import MotionReveal from '@/components/ui/MotionReveal';
 
 export default function AdminCommandCenterPage() {
@@ -853,6 +854,7 @@ export default function AdminCommandCenterPage() {
         }}
       />
       <LibriAIChatWidget user={currentUser} onOpenLibrarianChat={() => setIsLibrarianChatOpen(true)} />
+      <WhatsAppFloatingButton />
     </div>
   );
 }

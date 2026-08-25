@@ -20,6 +20,7 @@ import TalkToLibrarianModal from '@/components/chat/TalkToLibrarianModal';
 import BookRequisitionModal from '@/components/home/BookRequisitionModal';
 import ProfileModal from '@/components/layout/ProfileModal';
 import LibriAIChatWidget from '@/components/ai/LibriAIChatWidget';
+import WhatsAppFloatingButton from '@/components/ui/WhatsAppFloatingButton';
 import MotionReveal from '@/components/ui/MotionReveal';
 
 export default function FacultyDashboardPage() {
@@ -252,6 +253,7 @@ export default function FacultyDashboardPage() {
         }}
       />
       <LibriAIChatWidget user={currentUser} onOpenLibrarianChat={() => setIsLibrarianChatOpen(true)} />
+      <WhatsAppFloatingButton />
     </div>
   );
 }
