@@ -16,19 +16,19 @@ export default function WhatsAppFloatingButton({
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(defaultMessage)}`;
 
   return (
-    <div className="fixed bottom-6 left-6 z-40 flex items-center group">
-      {/* Expanded Hover/Focus Tooltip */}
+    <div className="fixed bottom-24 right-6 z-40 flex items-center justify-end group">
+      {/* Expanded Hover/Focus Tooltip - positioned cleanly to the left of the button */}
       <div
         className={`hidden sm:flex items-center gap-2 bg-[#151412]/95 dark:bg-[#1E1C19]/95 backdrop-blur-md text-white text-xs font-bold py-2 px-3.5 rounded-2xl border border-[#C9A227]/30 shadow-2xl mr-3 transition-all duration-300 pointer-events-none ${
-          isHovered ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-2'
+          isHovered ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-2'
         }`}
       >
         <div className="w-2 h-2 rounded-full bg-[#25D366] animate-pulse" />
         <div>
-          <span className="block text-[#C9A227] font-extrabold text-[11px] leading-tight">
+          <span className="block text-[#C9A227] font-extrabold text-[11px] leading-tight font-sans">
             Chat with Librarian
           </span>
-          <span className="text-[10px] text-stone-300 font-normal">
+          <span className="text-[10px] text-stone-300 font-normal font-sans">
             Mr. Tryambk • Instant WhatsApp Help
           </span>
         </div>
