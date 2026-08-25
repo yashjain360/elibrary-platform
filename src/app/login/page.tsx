@@ -55,9 +55,31 @@ export default function LoginPage() {
 
       const data = await res.json();
       if (res.ok && data.success) {
-        if (data.user.role === 'admin') router.push('/admin');
-        else if (data.user.role === 'teacher') router.push('/faculty');
-        else router.push('/student');
+        // Fallback cookie and storage hydration
+        if (data.token) {
+          document.cookie = `auth_token=${data.token}; path=/; max-age=${60 * 60 * 24 * 7}; SameSite=Lax`;
+          document.cookie = `auth-token=${data.token}; path=/; max-age=${60 * 60 * 24 * 7}; SameSite=Lax`;
+          try {
+            localStorage.setItem('elibrary_user', JSON.stringify(data.user));
+            localStorage.setItem('elibrary_token', data.token);
+          } catch (_) {}
+        }
+
+        // Determine destination route
+        let destination = '/student';
+        if (data.user.role === 'admin') destination = '/admin';
+        else if (data.user.role === 'teacher') destination = '/faculty';
+
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const redirectParam = params.get('redirect');
+          if (redirectParam && redirectParam.startsWith('/')) {
+            destination = redirectParam;
+          }
+        } catch (_) {}
+
+        // Full browser navigation to guarantee cookie transmission to Edge middleware
+        window.location.href = destination;
       } else {
         setErrorMsg(data.error || 'Authentication failed. Please check credentials.');
       }

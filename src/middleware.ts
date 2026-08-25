@@ -10,12 +10,23 @@ interface JWTPayload {
   exp?: number;
 }
 
-// Lightweight edge JWT decode helper (no Node crypto dependencies in middleware)
+// Edge-compatible JWT decode using standard Web APIs (atob)
 function decodeJwt(token: string): JWTPayload | null {
   try {
     const parts = token.split('.');
     if (parts.length !== 3) return null;
-    const payload = JSON.parse(Buffer.from(parts[1], 'base64').toString('utf-8'));
+    let base64Url = parts[1];
+    let base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+    while (base64.length % 4) {
+      base64 += '=';
+    }
+    const jsonPayload = decodeURIComponent(
+      atob(base64)
+        .split('')
+        .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
+        .join('')
+    );
+    const payload = JSON.parse(jsonPayload);
     if (payload.exp && Date.now() >= payload.exp * 1000) {
       return null; // Expired
     }
@@ -27,7 +38,7 @@ function decodeJwt(token: string): JWTPayload | null {
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const token = request.cookies.get('auth_token')?.value;
+  const token = request.cookies.get('auth_token')?.value || request.cookies.get('auth-token')?.value;
   const payload = token ? decodeJwt(token) : null;
 
   // 1. Admin Route Protection
@@ -72,7 +83,7 @@ export function middleware(request: NextRequest) {
     }
   }
 
-  // Security Headers Policy
+  // Security Response Headers
   const response = NextResponse.next();
   response.headers.set('X-Content-Type-Options', 'nosniff');
   response.headers.set('X-Frame-Options', 'SAMEORIGIN');

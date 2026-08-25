@@ -100,15 +100,15 @@ export default function LibriAIChatWidget({ user, onOpenLibrarianChat }: LibriAI
       {/* Floating Toggle Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-gradient-to-tr from-[#6D28D9] via-[#EC4899] to-[#F59E0B] text-white shadow-2xl flex items-center justify-center cursor-pointer border-2 border-white hover:scale-110 active:scale-95 transition-all animate-bounce"
+        className="fixed bottom-3.5 right-3.5 sm:bottom-6 sm:right-6 z-50 w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-gradient-to-tr from-[#6D28D9] via-[#EC4899] to-[#F59E0B] text-white shadow-xl flex items-center justify-center cursor-pointer border-2 border-white hover:scale-110 active:scale-95 transition-all animate-bounce"
         aria-label="Open LibriAI Library Assistant"
       >
-        {isOpen ? <X className="w-6 h-6" /> : <Bot className="w-7 h-7" />}
+        {isOpen ? <X className="w-5 h-5 sm:w-6 sm:h-6" /> : <Bot className="w-5 h-5 sm:w-7 sm:h-7" />}
       </button>
 
       {/* Chat Panel Drawer */}
       {isOpen && (
-        <div className="fixed bottom-24 right-6 z-50 w-96 max-w-[calc(100vw-32px)] h-[520px] max-h-[75vh] bg-[#F6F1E4] dark:bg-[#0D1526] text-stone-900 dark:text-white rounded-3xl shadow-2xl border-2 border-purple-900/20 dark:border-amber-500/30 flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200">
+        <div className="fixed bottom-16 sm:bottom-24 right-3.5 sm:right-6 z-50 w-[calc(100vw-28px)] sm:w-96 h-[480px] sm:h-[520px] max-h-[78vh] bg-[#F6F1E4] dark:bg-[#0D1526] text-stone-900 dark:text-white rounded-2xl sm:rounded-3xl shadow-2xl border-2 border-purple-900/20 dark:border-amber-500/30 flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200">
           {/* Header */}
           <div className="bg-gradient-to-r from-[#6D28D9] to-[#4C1D95] text-white p-4 flex items-center justify-between shadow-md">
             <div className="flex items-center gap-2.5">
