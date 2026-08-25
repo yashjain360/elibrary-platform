@@ -39,7 +39,7 @@ export default function Footer({ visitorCount = 14892 }: FooterProps) {
                 <BookOpen className="w-6 h-6 text-[#F8F6F2]" />
               </div>
               <div>
-                <h3 className="font-extrabold text-xl font-serif text-white tracking-tight">
+                <h3 className="font-extrabold text-xl font-sans tracking-tight text-white tracking-tight">
                   SUNBEAM SCHOOL, SARNATH
                 </h3>
                 <p className="text-xs text-[#C9A227] font-bold tracking-wider uppercase">

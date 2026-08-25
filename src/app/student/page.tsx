@@ -114,7 +114,7 @@ export default function StudentDashboardPage() {
               <div className="inline-flex items-center gap-1.5 bg-[#C9A227] text-stone-950 text-xs font-black uppercase tracking-wider px-3.5 py-1 rounded-full shadow">
                 <GraduationCap className="w-3.5 h-3.5" /> Student Knowledge Desk
               </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold font-serif">
+              <h1 className="text-2xl sm:text-3xl font-extrabold font-sans tracking-tight">
                 Welcome back, {currentUser?.name || 'Aarav Sharma'}!
               </h1>
               <p className="text-xs sm:text-sm text-stone-300">
@@ -177,7 +177,7 @@ export default function StudentDashboardPage() {
         {/* TAB 1: ACTIVE LOANS */}
         {activeTab === 'loans' && (
           <div className="space-y-4">
-            <h3 className="font-extrabold text-lg font-serif text-stone-900 dark:text-white">
+            <h3 className="font-extrabold text-lg font-sans tracking-tight text-stone-900 dark:text-white">
               Currently Checked Out Books
             </h3>
 
@@ -261,7 +261,7 @@ export default function StudentDashboardPage() {
         {/* TAB 2: AI PICKS */}
         {activeTab === 'ai-picks' && (
           <div className="space-y-4">
-            <h3 className="font-extrabold text-lg font-serif text-stone-900 dark:text-white flex items-center gap-2">
+            <h3 className="font-extrabold text-lg font-sans tracking-tight text-stone-900 dark:text-white flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-[#C9A227]" /> Tailored Academic Reading for Class {currentUser?.className || '8th'}
             </h3>
 
@@ -306,7 +306,7 @@ export default function StudentDashboardPage() {
         {/* TAB 3: READING HISTORY */}
         {activeTab === 'history' && (
           <div className="space-y-4">
-            <h3 className="font-extrabold text-lg font-serif text-stone-900 dark:text-white">
+            <h3 className="font-extrabold text-lg font-sans tracking-tight text-stone-900 dark:text-white">
               Lifetime Borrowing & Reading Record
             </h3>
 

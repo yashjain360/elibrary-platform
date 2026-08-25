@@ -89,7 +89,7 @@ export default function SearchSection({
               <span className="text-xs font-black uppercase tracking-widest text-[#C9A227] flex items-center gap-1.5 mb-1">
                 <Sparkles className="w-3.5 h-3.5" /> Live Knowledge Discovery
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold font-serif text-stone-900 dark:text-white">
+              <h2 className="text-2xl sm:text-3xl font-extrabold font-sans tracking-tight text-stone-900 dark:text-white">
                 Explore The Sunbeam Sarnath Digital & Physical Catalog
               </h2>
             </div>

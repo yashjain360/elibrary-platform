@@ -95,7 +95,7 @@ export default function ProfileModal({ isOpen, onClose, user, onLogout }: Profil
             </button>
           </div>
 
-          <h2 className="font-extrabold text-xl text-purple-950 dark:text-white font-serif">{user.name}</h2>
+          <h2 className="font-extrabold text-xl text-purple-950 dark:text-white font-sans tracking-tight">{user.name}</h2>
           <div className="flex items-center justify-center gap-2 mt-1">
             <span className="text-xs font-bold bg-purple-700 text-white px-2.5 py-0.5 rounded-full">
               {user.roleLabel}

@@ -268,7 +268,7 @@ export default function AdminCommandCenterPage() {
               <div className="inline-flex items-center gap-1.5 bg-[#C9A227] text-stone-950 text-xs font-black uppercase tracking-wider px-3.5 py-1 rounded-full shadow">
                 <ShieldCheck className="w-4 h-4" /> Head Librarian Command Center
               </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold font-serif">
+              <h1 className="text-2xl sm:text-3xl font-extrabold font-sans tracking-tight">
                 Mr. Tryambk Upadhyay (Super Admin)
               </h1>
               <p className="text-xs sm:text-sm text-stone-300">
@@ -386,7 +386,7 @@ export default function AdminCommandCenterPage() {
           <div className="space-y-6">
             {/* Quick Issue Bar */}
             <div className="bg-white dark:bg-[#151412] p-6 sm:p-7 rounded-3xl border border-[#C9A227]/30 shadow-md">
-              <h3 className="font-extrabold text-base font-serif text-stone-900 dark:text-white mb-3">
+              <h3 className="font-extrabold text-base font-sans tracking-tight text-stone-900 dark:text-white mb-3">
                 Quick Issue Book (Desk POS Scanner)
               </h3>
 
@@ -460,7 +460,7 @@ export default function AdminCommandCenterPage() {
 
             {/* Active Loans Ledger */}
             <div className="space-y-3">
-              <h3 className="font-extrabold text-base font-serif text-stone-900 dark:text-white">
+              <h3 className="font-extrabold text-base font-sans tracking-tight text-stone-900 dark:text-white">
                 Active Circulation Loans Ledger ({loans.length})
               </h3>
 
@@ -527,7 +527,7 @@ export default function AdminCommandCenterPage() {
         {activeTab === 'catalog' && (
           <div className="space-y-6">
             <div className="bg-white dark:bg-[#151412] p-6 rounded-3xl border border-[#C9A227]/30 shadow-md">
-              <h3 className="font-extrabold text-base font-serif text-stone-900 dark:text-white mb-3">
+              <h3 className="font-extrabold text-base font-sans tracking-tight text-stone-900 dark:text-white mb-3">
                 Catalog New Book or Digital Resource
               </h3>
               <form onSubmit={handleAddBook} className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
@@ -655,7 +655,7 @@ export default function AdminCommandCenterPage() {
           <div className="space-y-6">
             <div className="bg-white dark:bg-[#151412] p-6 rounded-3xl border border-[#C9A227]/30 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
               <div>
-                <h3 className="font-extrabold text-base font-serif text-stone-900 dark:text-white">
+                <h3 className="font-extrabold text-base font-sans tracking-tight text-stone-900 dark:text-white">
                   Bulk User & Student Registry Import
                 </h3>
                 <p className="text-xs text-stone-500">
@@ -715,7 +715,7 @@ export default function AdminCommandCenterPage() {
         {activeTab === 'requisitions' && (
           <div className="space-y-4">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-              <h3 className="font-extrabold text-lg font-serif text-stone-900 dark:text-white">
+              <h3 className="font-extrabold text-lg font-sans tracking-tight text-stone-900 dark:text-white">
                 Book Requisitions Pipeline ({filteredRequisitions.length})
               </h3>
 
@@ -815,7 +815,7 @@ export default function AdminCommandCenterPage() {
         {/* TAB 5: EDITORIAL */}
         {activeTab === 'editorial' && (
           <div className="space-y-6">
-            <h3 className="font-extrabold text-lg font-serif text-stone-900 dark:text-white">
+            <h3 className="font-extrabold text-lg font-sans tracking-tight text-stone-900 dark:text-white">
               Editorial Curation Suite (Authors & Bulletins)
             </h3>
 

@@ -90,7 +90,7 @@ export default function FacultyDashboardPage() {
               <div className="inline-flex items-center gap-1.5 bg-[#C9A227] text-stone-950 text-xs font-black uppercase tracking-wider px-3.5 py-1 rounded-full shadow">
                 <Briefcase className="w-3.5 h-3.5" /> Faculty & Academic Research Suite
               </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold font-serif">
+              <h1 className="text-2xl sm:text-3xl font-extrabold font-sans tracking-tight">
                 {currentUser?.name || 'Dr. Ramesh Chandra'}
               </h1>
               <p className="text-xs sm:text-sm text-stone-300">
@@ -112,7 +112,7 @@ export default function FacultyDashboardPage() {
         {/* Section 1: Active Faculty Loans */}
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="font-extrabold text-lg font-serif text-stone-900 dark:text-white flex items-center gap-2">
+            <h3 className="font-extrabold text-lg font-sans tracking-tight text-stone-900 dark:text-white flex items-center gap-2">
               <BookOpen className="w-5 h-5 text-[#C9A227]" /> Active Loans & Classroom Reserves ({loans.length}/10)
             </h3>
             <span className="text-xs text-stone-500">30-Day Extended Loan Period</span>
@@ -147,7 +147,7 @@ export default function FacultyDashboardPage() {
         {/* Section 2: Teacher Periodicals */}
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="font-extrabold text-lg font-serif text-stone-900 dark:text-white flex items-center gap-2">
+            <h3 className="font-extrabold text-lg font-sans tracking-tight text-stone-900 dark:text-white flex items-center gap-2">
               <Newspaper className="w-5 h-5 text-[#C9A227]" /> Pedagogical Journals & Teacher Magazines
             </h3>
           </div>
@@ -183,7 +183,7 @@ export default function FacultyDashboardPage() {
 
         {/* Section 3: Departmental Requisitions Queue */}
         <div className="space-y-4">
-          <h3 className="font-extrabold text-lg font-serif text-stone-900 dark:text-white flex items-center gap-2">
+          <h3 className="font-extrabold text-lg font-sans tracking-tight text-stone-900 dark:text-white flex items-center gap-2">
             <FileSpreadsheet className="w-5 h-5 text-[#C9A227]" /> Your Submitted Departmental Requisitions ({facultyRequisitions.length})
           </h3>
 

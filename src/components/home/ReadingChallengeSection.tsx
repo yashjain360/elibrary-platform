@@ -25,7 +25,7 @@ export default function ReadingChallengeSection() {
                 <Trophy className="w-4 h-4" /> Annual Reading Challenge 2026–27
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-extrabold font-serif text-white">
+              <h2 className="text-2xl sm:text-3xl font-extrabold font-sans tracking-tight text-white">
                 Read 20 Books • Earn the <span className="text-[#C9A227]">Century Reader Medal</span>
               </h2>
 

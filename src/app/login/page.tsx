@@ -150,7 +150,7 @@ export default function LoginPage() {
           <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#1E1B4B] via-[#4C1D95] to-[#C9A227] flex items-center justify-center text-white mx-auto shadow-xl border border-[#C9A227]/40 mb-3">
             <BookOpen className="w-7 h-7 text-[#F8F6F2]" />
           </div>
-          <h2 className="text-2xl font-black font-serif text-stone-900 dark:text-white">
+          <h2 className="text-2xl font-black font-sans tracking-tight text-stone-900 dark:text-white">
             {forgotStep === 0 ? 'LibriSphere OS Login' : 'Password Recovery'}
           </h2>
           <p className="text-xs text-[#C9A227] font-bold uppercase tracking-wider mt-0.5">

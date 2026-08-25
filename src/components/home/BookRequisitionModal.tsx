@@ -94,7 +94,7 @@ export default function BookRequisitionModal({
             <BookmarkPlus className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-extrabold text-xl font-serif text-purple-950 dark:text-white">
+            <h3 className="font-extrabold text-xl font-sans tracking-tight text-purple-950 dark:text-white">
               Book Requisition Request
             </h3>
             <p className="text-xs text-stone-500 dark:text-purple-300">

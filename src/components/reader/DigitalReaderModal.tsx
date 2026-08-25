@@ -45,7 +45,7 @@ export default function DigitalReaderModal({ book, onClose }: DigitalReaderModal
           <div className="flex items-center gap-3 truncate">
             <BookOpen className="w-5 h-5 text-amber-400 shrink-0" />
             <div className="truncate">
-              <h3 className="font-extrabold text-sm truncate font-serif">{book.title}</h3>
+              <h3 className="font-extrabold text-sm truncate font-sans tracking-tight">{book.title}</h3>
               <p className="text-[11px] text-purple-200 truncate">{book.author}</p>
             </div>
           </div>
@@ -113,7 +113,7 @@ export default function DigitalReaderModal({ book, onClose }: DigitalReaderModal
               <span>Sunbeam School Digital Repository</span>
             </div>
 
-            <div className="space-y-4 font-serif leading-relaxed text-sm sm:text-base">
+            <div className="space-y-4 font-sans tracking-tight leading-relaxed text-sm sm:text-base">
               <h2 className="text-2xl font-black">{book.title}</h2>
               <h4 className="text-xs font-sans font-bold uppercase tracking-wider text-amber-600">
                 Author: {book.author} • Category: {book.tag}

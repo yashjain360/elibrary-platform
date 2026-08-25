@@ -42,7 +42,7 @@ export default function Navbar({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-extrabold text-xl tracking-tight text-stone-900 dark:text-white font-serif leading-none">
+                <span className="font-extrabold text-xl tracking-tight text-stone-900 dark:text-white font-sans tracking-tight leading-none">
                   SUNBEAM SARNATH
                 </span>
                 <span className="text-[10px] font-black uppercase tracking-wider bg-[#C9A227]/20 text-[#C9A227] px-2 py-0.5 rounded-full border border-[#C9A227]/30">

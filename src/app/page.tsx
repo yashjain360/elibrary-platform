@@ -141,7 +141,7 @@ export default function HomePage() {
                 <span className="text-xs font-black uppercase tracking-widest text-[#C9A227]">
                   Curated Catalog
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-extrabold font-serif text-stone-900 dark:text-white">
+                <h2 className="text-2xl sm:text-3xl font-extrabold font-sans tracking-tight text-stone-900 dark:text-white">
                   {selectedCategory === 'all'
                     ? 'All Academic Resources & Physical Books'
                     : selectedCategory === 'library'

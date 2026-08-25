@@ -107,7 +107,7 @@ export default function TalkToLibrarianModal({
               <MessageSquare className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-extrabold text-base sm:text-lg font-serif">
+              <h3 className="font-extrabold text-base sm:text-lg font-sans tracking-tight">
                 {isLibrarian ? 'Librarian Multi-User Desk Inbox' : 'Direct Chat with Head Librarian'}
               </h3>
               <p className="text-xs text-amber-300">

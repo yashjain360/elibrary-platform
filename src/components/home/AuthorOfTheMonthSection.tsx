@@ -20,7 +20,7 @@ export default function AuthorOfTheMonthSection({ authors }: AuthorOfTheMonthSec
             <span className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-[#C9A227] bg-[#C9A227]/15 px-3 py-1 rounded-full mb-2 border border-[#C9A227]/30">
               <Award className="w-3.5 h-3.5" /> Editorial Spotlight
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold font-serif text-stone-900 dark:text-white">
+            <h2 className="text-2xl sm:text-3xl font-extrabold font-sans tracking-tight text-stone-900 dark:text-white">
               Authors of the Month
             </h2>
           </div>
@@ -53,7 +53,7 @@ export default function AuthorOfTheMonthSection({ authors }: AuthorOfTheMonthSec
                 <span className="text-[11px] font-bold text-[#C9A227] block uppercase tracking-wider">
                   Featured Master
                 </span>
-                <h3 className="font-extrabold text-xl text-stone-900 dark:text-white mt-0.5 mb-2 font-serif group-hover:text-[#C9A227] transition-colors">
+                <h3 className="font-extrabold text-xl text-stone-900 dark:text-white mt-0.5 mb-2 font-sans tracking-tight group-hover:text-[#C9A227] transition-colors">
                   {author.name}
                 </h3>
                 <p className="text-xs text-stone-600 dark:text-stone-300 line-clamp-3 leading-relaxed">
@@ -94,7 +94,7 @@ export default function AuthorOfTheMonthSection({ authors }: AuthorOfTheMonthSec
                 <span className="text-xs font-extrabold uppercase tracking-wider bg-[#C9A227]/20 text-[#C9A227] px-3 py-0.5 rounded-full inline-block mb-1.5 border border-[#C9A227]/30">
                   Classes {selectedAuthor.group} Cohort
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-extrabold font-serif text-stone-900 dark:text-white">
+                <h2 className="text-2xl sm:text-3xl font-extrabold font-sans tracking-tight text-stone-900 dark:text-white">
                   {selectedAuthor.name}
                 </h2>
                 <p className="text-xs text-[#C9A227] font-bold mt-1">

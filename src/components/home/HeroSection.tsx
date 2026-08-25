@@ -54,7 +54,7 @@ export default function HeroSection({
             </MotionReveal>
 
             <MotionReveal direction="up" delay={0.2}>
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold font-serif text-stone-900 dark:text-white leading-[1.1] tracking-tight">
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold font-sans tracking-tight text-stone-900 dark:text-white leading-[1.1] tracking-tight">
                 Empowering Minds Through <span className="gold-text-gradient">Digital Wisdom</span> & Literary Heritage
               </h1>
             </MotionReveal>

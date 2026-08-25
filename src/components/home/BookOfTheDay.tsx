@@ -46,7 +46,7 @@ export default function BookOfTheDay({ onOpenReader }: BookOfTheDayProps) {
                   className="w-28 h-40 sm:w-32 sm:h-48 rounded-2xl object-cover shadow-2xl border-2 border-[#C9A227] shrink-0"
                 />
                 <div className="space-y-2">
-                  <h3 className="font-extrabold text-xl sm:text-2xl font-serif text-white leading-tight">
+                  <h3 className="font-extrabold text-xl sm:text-2xl font-sans tracking-tight text-white leading-tight">
                     {featuredBook.title}
                   </h3>
                   <p className="text-xs font-bold text-[#C9A227]">By {featuredBook.author}</p>
@@ -82,7 +82,7 @@ export default function BookOfTheDay({ onOpenReader }: BookOfTheDayProps) {
         <MotionReveal direction="up" delay={0.2}>
           <div className="h-full bg-gradient-to-br from-[#C9A227] via-[#DDB83C] to-[#B38E1B] text-stone-950 rounded-3xl p-8 shadow-2xl border border-[#F0CF5C]/50 relative flex flex-col justify-between">
             <Quote className="w-12 h-12 text-stone-950/20 mb-2" />
-            <blockquote className="font-serif italic font-bold text-xl sm:text-2xl leading-relaxed text-stone-950 mb-4 font-['Caveat',cursive]">
+            <blockquote className="font-sans tracking-tight italic font-bold text-xl sm:text-2xl leading-relaxed text-stone-950 mb-4 font-sans font-bold">
               "A library is not a luxury but one of the necessities of life. It is the delivery room for the birthplace of ideas, a place where history comes alive."
             </blockquote>
             <div className="border-t border-stone-950/15 pt-3.5 flex items-center justify-between">

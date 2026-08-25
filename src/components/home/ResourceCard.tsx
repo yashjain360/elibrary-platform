@@ -58,7 +58,7 @@ export default function ResourceCard({ book, onOpenReader }: ResourceCardProps) 
         </div>
 
         {/* Book Title & Author */}
-        <h3 className="font-extrabold text-base sm:text-lg text-stone-900 dark:text-white leading-snug font-serif group-hover:text-[#C9A227] transition-colors mb-1">
+        <h3 className="font-extrabold text-base sm:text-lg text-stone-900 dark:text-white leading-snug font-sans tracking-tight group-hover:text-[#C9A227] transition-colors mb-1">
           {book.title}
         </h3>
         <p className="text-xs text-[#C9A227] dark:text-[#DDB83C] font-bold mb-3">

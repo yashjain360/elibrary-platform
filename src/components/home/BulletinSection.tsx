@@ -25,7 +25,7 @@ export default function BulletinSection({ bulletins }: BulletinSectionProps) {
             <span className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-[#C9A227] bg-[#C9A227]/15 px-3 py-1 rounded-full mb-2 border border-[#C9A227]/30">
               <Bell className="w-3.5 h-3.5" /> Institutional Bulletins
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold font-serif text-stone-900 dark:text-white">
+            <h2 className="text-2xl sm:text-3xl font-extrabold font-sans tracking-tight text-stone-900 dark:text-white">
               Library News & Announcements
             </h2>
           </div>
@@ -51,7 +51,7 @@ export default function BulletinSection({ bulletins }: BulletinSectionProps) {
                 <span className="text-[11px] font-black uppercase tracking-wider bg-[#C9A227] text-stone-950 px-3 py-1 rounded-full inline-flex items-center gap-1.5 shadow">
                   <Calendar className="w-3 h-3" /> {featured.date}
                 </span>
-                <h3 className="text-xl sm:text-2xl font-extrabold font-serif leading-snug group-hover:text-[#C9A227] transition-colors">
+                <h3 className="text-xl sm:text-2xl font-extrabold font-sans tracking-tight leading-snug group-hover:text-[#C9A227] transition-colors">
                   {featured.title}
                 </h3>
                 <p className="text-xs sm:text-sm text-stone-300 line-clamp-3 leading-relaxed">
@@ -107,7 +107,7 @@ export default function BulletinSection({ bulletins }: BulletinSectionProps) {
               <Calendar className="w-3.5 h-3.5" /> Published on {selectedBulletin.date} • {selectedBulletin.publishedBy}
             </span>
 
-            <h2 className="text-2xl sm:text-3xl font-extrabold font-serif text-stone-900 dark:text-white mb-4">
+            <h2 className="text-2xl sm:text-3xl font-extrabold font-sans tracking-tight text-stone-900 dark:text-white mb-4">
               {selectedBulletin.title}
             </h2>
 

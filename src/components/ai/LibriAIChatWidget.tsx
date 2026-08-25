@@ -116,7 +116,7 @@ export default function LibriAIChatWidget({ user, onOpenLibrarianChat }: LibriAI
                 <Bot className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="font-extrabold text-sm leading-tight flex items-center gap-1.5 font-serif">
+                <h3 className="font-extrabold text-sm leading-tight flex items-center gap-1.5 font-sans tracking-tight">
                   Ask LibriAI <Sparkles className="w-3.5 h-3.5 text-amber-400" />
                 </h3>
                 <span className="text-[10px] text-purple-200 block">Sunbeam Sarnath Study Copilot</span>
